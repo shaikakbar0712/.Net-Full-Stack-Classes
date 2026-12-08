@@ -1,0 +1,132 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login Page</title>
+    <!-- <link rel="stylesheet" href="style.css"> -->
+</head>
+
+<body>
+
+    <div class="container">
+
+        <h1>Welcome Back!</h1>
+        <p>Login to your account</p>
+
+        <form id="loginForm">
+
+            <label for="email">Email</label>
+            <input type="email" id="email"
+                placeholder="Enter your email" required>
+            <br><br>
+
+            <label for="password">Password</label>
+            <input type="password" id="password"
+                placeholder="Enter your password" required>
+            <br><br>
+
+            <button type="submit">Login</button>
+
+            <p id="message"></p>
+
+        </form>
+
+        <p>
+            Don't have an account?
+            <a href="register.html">Register here</a>
+        </p>
+
+    </div>
+
+    <script>
+
+        const loginForm = document.getElementById("loginForm");
+
+        // Check existing login session
+        const existingSession = localStorage.getItem("loggedInUser");
+
+        if (existingSession) {
+            window.location.replace("home.html");
+        }
+
+        loginForm.addEventListener("submit", function(event) {
+
+            // Prevent page refresh
+            event.preventDefault();
+
+            // Get input values
+            const email = document.getElementById("email").value.trim().toLowerCase();
+            const password = document.getElementById("password").value;
+
+            const message = document.getElementById("message");
+
+            message.textContent = "";
+            message.style.color = "red";
+
+            // Get all registered users
+            let users = [];
+
+            try {
+                users = JSON.parse(localStorage.getItem("registeredUsers")) || [];
+            } catch (error) {
+                message.textContent = "Invalid stored account data.";
+                return;
+            }
+
+            // Check whether users exist
+            if (!Array.isArray(users) || users.length === 0) {
+                message.textContent = "No account found. Please register first.";
+                console.log("Login failed: No registered accounts");
+                return;
+            }
+
+            // Find matching user
+            const user = users.find(function(user) {
+                return user.email === email && user.password === password;
+            });
+
+            // Validate login
+            if (!user) {
+
+                message.textContent = "Invalid email or password!";
+                console.log("Login failed: Invalid credentials");
+                return;
+
+            }
+
+            // Create login session
+            const session = {
+                name: user.name,
+                email: user.email
+            };
+
+            // Save session
+            try {
+                localStorage.setItem("loggedInUser", JSON.stringify(session));
+            } catch (error) {
+                message.textContent = "Unable to create login session.";
+                return;
+            }
+
+            // Success message
+            message.style.color = "green";
+            message.textContent = "Login successful! Redirecting...";
+
+            console.log("Login successful!");
+            console.log("Logged-in User:", user.name);
+            console.log("Email:", user.email);
+
+            // Redirect to home
+            setTimeout(function() {
+                window.location.href = "home.html";
+            }, 1000);
+
+        });
+
+    </script>
+
+</body>
+</html>

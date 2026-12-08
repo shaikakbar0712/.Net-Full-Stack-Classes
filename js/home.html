@@ -1,0 +1,101 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Home Page</title>
+    <!-- <link rel="stylesheet" href="style.css"> -->
+</head>
+
+<body>
+
+    <div class="container">
+
+        <h1>Home Page</h1>
+
+        <h2 id="welcomeMessage">Welcome!</h2>
+
+        <p>You have successfully logged in.</p>
+
+        <button id="logoutBtn">Logout</button>
+
+    </div>
+
+    <script>
+
+        // Get registered users and login session
+        let users = [];
+        let session = null;
+
+        try {
+
+            users = JSON.parse(localStorage.getItem("registeredUsers")) || [];
+
+            session = JSON.parse(localStorage.getItem("loggedInUser"));
+
+        } catch (error) {
+
+            console.log("Error reading stored data.");
+
+        }
+
+        // Check login session
+        if (!Array.isArray(users) || !session || !session.email) {
+
+            alert("Please login first!");
+
+            localStorage.removeItem("loggedInUser");
+
+            window.location.replace("login.html");
+
+        } else {
+
+            // Find logged-in user
+            const user = users.find(function(user) {
+
+                return user.email === session.email &&
+                       user.name === session.name;
+
+            });
+
+            // Verify account
+            if (!user) {
+
+                localStorage.removeItem("loggedInUser");
+
+                alert("Unauthorized access! Please login again.");
+
+                window.location.replace("login.html");
+
+            } else {
+
+                // Display username
+                document.getElementById("welcomeMessage").textContent =
+                    "Welcome, " + user.name + "!";
+
+                console.log("Home page accessed successfully.");
+                console.log("Welcome:", user.name);
+
+            }
+
+        }
+
+        // Logout functionality
+        document.getElementById("logoutBtn").addEventListener("click", function() {
+
+            // Remove current login session
+            localStorage.removeItem("loggedInUser");
+
+            console.log("User logged out successfully.");
+
+            // Redirect to login page
+            window.location.replace("login.html");
+
+        });
+
+    </script>
+
+</body>
+</html>
