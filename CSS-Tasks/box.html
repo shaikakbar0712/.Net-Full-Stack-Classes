@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        div {
+            display: flex;
+            flex-direction: row;
+            flex-wrap: wrap;
+            justify-content: space-evenly;
+            border: 2px solid red;
+            width: 250px;
+            height: 250px;
+            align-items: center;
+            /* padding-right: 10px;
+            padding-left: 20px;
+            padding-top: 10px;
+            padding-bottom: 10px; */
+            /* padding: 10px;
+            border-style: dotted;
+            border-color: blue;
+            border-width: 5px; */
+            border: 5px dotted blue;
+            border-right: 10px dotted green;
+            border-left: 10px dotted red;
+            border-top: 10px solid yellow;
+            border-bottom: 10px solid orange;
+            /* border-top-left-radius: 20px;
+            border-top-right-radius: 20px;
+            border-bottom-left-radius: 10px;
+            border-bottom-right-radius: 20px;
+        } */
+            border-radius: 20px 20px 10px 20px;
+            box-shadow: 10px 2px 20px rgba(100, 57, 0, 0.801);
+            /* margin-top: 220px;
+         margin-bottom: 20px;
+         margin-right: 20px;
+         margin-left: 440px; */
+
+        }
+
+        img {
+            width: 200px;
+            height: 200px;
+            border-radius: 5px;
+            /* display: flex;
+            align-items: center; */
+            /* filter: blur(10px); */
+        }
+
+        body {
+            /* background-color: lightblue; */
+            background-image: url(./WhatsApp\ Image\ 2026-12-03\ at\ 8.43.16\ PM.jpeg);
+            /* background-position:top right; */
+            background-repeat: no-repeat;
+            background-size: cover;
+            background-attachment: fixed;
+            /* background-filter: blur(2px); */
+            display: flex;
+            flex-wrap: wrap;
+            flex-direction: row;
+            justify-content: space-evenly;
+            /* align-items: center;
+            justify-content: center; */
+            min-height: 100vh;
+            margin: 0;
+            /* flex-grow: 1;
+            flex-shrink: 2; */
+            /* flex: 1 2 auto; */
+        }
+        section {
+            display: flex;
+            flex-direction: row;
+            justify-content: space-evenly;
+            align-items: center;
+            width: 100%;
+            margin-top: 20px;
+            /* transform: translate(10px,10px); */
+            /* transform: scale(2); */
+            /* transform: skewx(160deg); */
+            /* transform:skew(160deg,160deg); */
+            /* rotate: 10deg; */
+            /* transform: rotate(260deg); */
+        }
+         .box {
+            width: 100px;
+            height: 100px;
+            background-color: tomato;
+
+            animation: move 3s infinite;
+        }
+
+        @keyframes move {
+            from {
+                transform: translateX(0);
+            }
+
+            to {
+                transform: translateX(300px);
+            }
+        }
+    </style>
+</head>
+
+<body id="body">
+    <div>
+        <img src="./WhatsApp Image 2026-12-03 at 8.43.16 PM.jpeg" alt="image" width="200px" height="200px">
+    </div>
+    <div>
+        <img src="./WhatsApp Image 2026-12-03 at 8.43.16 PM.jpeg" alt="image" width="200px" height="200px">
+    </div>
+    <div>
+        <img src="./WhatsApp Image 2026-12-03 at 8.43.16 PM.jpeg" alt="image" width="200px" height="200px">
+    </div>
+    <div>
+        <img src="./WhatsApp Image 2026-12-03 at 8.43.16 PM.jpeg" alt="image" width="200px" height="200px">
+    </div>
+     <div class="box"></div>
+    <section>
+    <button type="submit">Register</button>
+    <button type="reset">Clear Form</button>
+    </section>
+</div>
+</body>
+
+</html>

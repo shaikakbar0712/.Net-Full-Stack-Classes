@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Indian Flag Animation</title>
+
+    <style>
+        body {
+            margin: 0;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background-color: lightgray;
+        }
+
+        .flag {
+            width: 360px;
+            height: 240px;
+            border: 1px solid black;
+        }
+
+        .saffron {
+            height: 80px;
+            background-color: #FF9933;
+        }
+
+        .white {
+            height: 80px;
+            background-color: white;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .green {
+            height: 80px;
+            background-color: #138808;
+        }
+
+        /* Ashoka Chakra */
+        .chakra {
+            width: 65px;
+            height: 65px;
+            border: 3px solid navy;
+            border-radius: 100%;
+
+            background: repeating-conic-gradient(navy 0deg 2deg,
+                    transparent 2deg 15deg);
+
+            position: relative;
+
+            animation: rotateChakra 3s linear infinite;
+        }
+
+        /* Center circle */
+        .chakra::after {
+            content: "";
+            width: 10px;
+            height: 10px;
+            background-color: navy;
+            border-radius: 50%;
+
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+        }
+
+        @keyframes rotateChakra {
+            from {
+                transform: rotate(0deg);
+            }
+
+            to {
+                transform: rotate(360deg);
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="flag">
+
+        <div class="saffron"></div>
+
+        <div class="white">
+            <div class="chakra"></div>
+        </div>
+
+        <div class="green"></div>
+
+    </div>
+
+</body>
+
+</html>

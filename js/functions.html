@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body >
+    <!-- <script src="./functions.js"></script> -->
+     <script>
+        document.write(window.outerHeight)
+        document.write(window.innerHeight)
+        document.write(window.innerWidth)
+
+
+        const tElement=document.createElement("table")
+        const tr1=document.createElement("tr")
+        const tr2=document.createElement("tr")
+        const td1=document.createElement("td")
+        const td2=document.createElement("td")
+        const td3=document.createElement("td")
+        const td4=document.createElement("td")
+        console.log(tElement);
+
+
+        tElement.appendChild(tr1)
+        tElement.appendChild(tr1)
+        tr1.appendChild(td1)
+        tr1.appendChild(td2)
+        tr2.appendChild(td3)
+        tr1.appendChild(td4)
+
+
+        td1.innerText="Hello"
+        td2.innerHTML="<h1>Hello</h1>"
+        td3.textContent="col3"
+        td4.textContent="col4"
+        
+        tElement.border='1'
+        tElement.cellSpacing='0'
+        tElement.cellPadding='10'
+
+     </script>
+</body>
+</html>
