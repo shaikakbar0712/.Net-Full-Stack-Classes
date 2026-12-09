@@ -1,0 +1,182 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Weather Report</title>
+    <style>
+          #container {
+            display: flex;
+            justify-content: space-evenly;
+            align-items: center;
+            border: 2px solid black;
+            margin: 20px;
+            background-color: gainsboro;
+            padding: 10px;
+        }
+        #forecastContainer{
+            display: flex;
+            justify-content: space-evenly;
+            align-items: center;
+            border: 2px solid black;
+            margin: 20px;
+            background-color: gainsboro;
+            padding: 10px;
+        }
+
+    </style>
+</head>
+<body>
+
+    <h1>Hyderabad Weather Report</h1>
+
+    <script>
+
+        let body = document.querySelector("body");
+
+        fetch("https://api.open-meteo.com/v1/forecast?latitude=17.3850&longitude=78.4867&current=temperature_2m,relative_humidity_2m,wind_speed_10m&daily=temperature_2m_max,temperature_2m_min,precipitation_probability_max&timezone=Asia%2FKolkata")
+
+        .then((response) => response.json())
+
+        .then((data) => {
+
+            // Current Weather
+
+            let current = data.current;
+
+            let container = document.createElement("div");
+
+            let temperature = document.createElement("h3");
+            let humidity = document.createElement("h3");
+            let wind = document.createElement("h3");
+
+            temperature.textContent = `Temperature: ${current.temperature_2m} °C`;
+            humidity.textContent = `Humidity: ${current.relative_humidity_2m} %`;
+            wind.textContent = `Wind Speed: ${current.wind_speed_10m} km/h`;
+
+            container.id = "container";
+
+            body.appendChild(container);
+            container.appendChild(temperature);
+            container.appendChild(humidity);
+            container.appendChild(wind);
+
+
+            // 7 Days Forecast
+
+            let heading = document.createElement("h2");
+            heading.textContent = "7 Days Weather Forecast";
+
+            body.appendChild(heading);
+
+            data.daily.time.forEach((date, index) => {
+
+                let forecastContainer = document.createElement("div");
+
+                let day = document.createElement("h3");
+                let maxTemp = document.createElement("p");
+                let minTemp = document.createElement("p");
+                let rain = document.createElement("p");
+
+                day.textContent = `Date: ${date}`;
+
+                maxTemp.textContent = `Maximum Temperature: ${data.daily.temperature_2m_max[index]} °C`;
+
+                minTemp.textContent = `Minimum Temperature: ${data.daily.temperature_2m_min[index]} °C`;
+
+                rain.textContent = `Rain Probability: ${data.daily.precipitation_probability_max[index]} %`;
+
+                forecastContainer.id = "forecastContainer";
+
+                body.appendChild(forecastContainer);
+                forecastContainer.appendChild(day);
+                forecastContainer.appendChild(maxTemp);
+                forecastContainer.appendChild(minTemp);
+                forecastContainer.appendChild(rain);
+
+            });
+
+        })
+
+        .catch((err) => console.log(err));
+
+    </script>
+
+</body>
+</html>
+
+
+<!-- 
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+
+    </style>
+</head>
+<body>
+     <h1>Hyderabad Weather Report</h1>
+
+    <div id="currentWeather"></div>
+
+    <h2>7 Days Forecast</h2>
+    <div id="forecast"></div>
+    <script>
+        let body = document.querySelector("body");
+        fetch("https://api.open-meteo.com/v1/forecast?latitude=17.3850&longitude=78.4867&current=temperature_2m,relative_humidity_2m,wind_speed_10m&daily=temperature_2m_max,temperature_2m_min,precipitation_probability_max&timezone=Asia%2FKolkata&utm_source=chatgpt.com").then((response) => response.json())
+    .then((data) =>{
+
+        let current = data.current;
+        let currentWeather = document.
+        getElementById('currentWeather')
+
+        let temparature = document.createElement('h3');
+        temparature.textContent="Temperature: "+ current.temperature_2m + " °C"
+        let humidity = document.createElement('h3')
+        humidity.textContent="Humidity: " + current.relative_humidity_2m + " %";
+        let wind = document.createElement('h3')
+        wind.textContent= "Wind Speed: " + current.wind_speed_10m + " km/h";
+
+        currentWeather.appendChild(temparature)
+        currentWeather.appendChild(humidity)
+        currentWeather.appendChild(wind)
+
+        let forecast = document.getElementById("forecast");
+
+            data.daily.time.forEach((date, index) => {
+
+                let container = document.createElement("div");
+
+                let day = document.createElement("h3");
+                day.textContent = "Date: " + date;
+
+                let maxTemp = document.createElement("p");
+                maxTemp.textContent = "Maximum Temperature: " + data.daily.temperature_2m_max[index] + " °C";
+
+                let minTemp = document.createElement("p");
+                minTemp.textContent = "Minimum Temperature: " + data.daily.temperature_2m_min[index] + " °C";
+
+                let rain = document.createElement("p");
+                rain.textContent = "Rain Probability: " + data.daily.precipitation_probability_max[index] + " %";
+
+                container.appendChild(day);
+                container.appendChild(maxTemp);
+                container.appendChild(minTemp);
+                container.appendChild(rain);
+
+                forecast.appendChild(container);
+
+            });
+
+        })
+
+        .catch(error => console.log(error));
+
+    </script>
+</body>
+</html> -->
