@@ -1,5 +1,5 @@
-let myName = "Akbar";
-console.log(myName);
+// let myName = "Akbar";
+// console.log(myName);
 
 //datatypes
 // let age:number=21

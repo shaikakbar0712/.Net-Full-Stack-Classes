@@ -45,7 +45,7 @@
 
         const loginForm = document.getElementById("loginForm");
 
-        // Check existing login session
+    
         const existingSession = localStorage.getItem("loggedInUser");
 
         if (existingSession) {
@@ -54,10 +54,9 @@
 
         loginForm.addEventListener("submit", function(event) {
 
-            // Prevent page refresh
+         
             event.preventDefault();
 
-            // Get input values
             const email = document.getElementById("email").value.trim().toLowerCase();
             const password = document.getElementById("password").value;
 
@@ -66,7 +65,7 @@
             message.textContent = "";
             message.style.color = "red";
 
-            // Get all registered users
+           
             let users = [];
 
             try {
@@ -76,19 +75,18 @@
                 return;
             }
 
-            // Check whether users exist
+           
             if (!Array.isArray(users) || users.length === 0) {
                 message.textContent = "No account found. Please register first.";
                 console.log("Login failed: No registered accounts");
                 return;
             }
 
-            // Find matching user
+          
             const user = users.find(function(user) {
                 return user.email === email && user.password === password;
             });
 
-            // Validate login
             if (!user) {
 
                 message.textContent = "Invalid email or password!";
@@ -97,13 +95,12 @@
 
             }
 
-            // Create login session
+        
             const session = {
                 name: user.name,
                 email: user.email
             };
 
-            // Save session
             try {
                 localStorage.setItem("loggedInUser", JSON.stringify(session));
             } catch (error) {
@@ -111,7 +108,7 @@
                 return;
             }
 
-            // Success message
+            
             message.style.color = "green";
             message.textContent = "Login successful! Redirecting...";
 
@@ -119,7 +116,7 @@
             console.log("Logged-in User:", user.name);
             console.log("Email:", user.email);
 
-            // Redirect to home
+           
             setTimeout(function() {
                 window.location.href = "home.html";
             }, 1000);

@@ -25,7 +25,7 @@
 
     <script>
 
-        // Get registered users and login session
+       
         let users = [];
         let session = null;
 
@@ -41,7 +41,7 @@
 
         }
 
-        // Check login session
+        
         if (!Array.isArray(users) || !session || !session.email) {
 
             alert("Please login first!");
@@ -52,7 +52,7 @@
 
         } else {
 
-            // Find logged-in user
+          
             const user = users.find(function(user) {
 
                 return user.email === session.email &&
@@ -60,7 +60,7 @@
 
             });
 
-            // Verify account
+           
             if (!user) {
 
                 localStorage.removeItem("loggedInUser");
@@ -71,7 +71,6 @@
 
             } else {
 
-                // Display username
                 document.getElementById("welcomeMessage").textContent =
                     "Welcome, " + user.name + "!";
 
@@ -82,15 +81,15 @@
 
         }
 
-        // Logout functionality
+      
         document.getElementById("logoutBtn").addEventListener("click", function() {
 
-            // Remove current login session
+           
             localStorage.removeItem("loggedInUser");
 
             console.log("User logged out successfully.");
 
-            // Redirect to login page
+        
             window.location.replace("login.html");
 
         });
