@@ -1,7 +1,7 @@
 
-// =====================================
+
 // 1. JAVASCRIPT INTRODUCTION AND TOKENS
-// =====================================
+
 
 // Identifiers: studentName, age
 // Keywords: let, const, var
@@ -20,9 +20,8 @@ console.log("Age:", age);
 console.log("Total Marks:", marks + 10);
 
 
-// =====================================
 // 2. VARIABLES
-// =====================================
+
 
 // var: Redeclaration and reassignment allowed
 
@@ -47,9 +46,8 @@ const department = "Information Technology";
 console.log("CONST:", department);
 
 
-// =====================================
+
 // 3. HOISTING
-// =====================================
 
 // VAR hoisting
 
@@ -83,9 +81,9 @@ try {
 const c = 30;
 
 
-// =====================================
+
 // 4. DATA TYPES
-// =====================================
+
 
 console.log("\nDATA TYPES");
 
@@ -113,9 +111,9 @@ console.log("Symbol:", typeof symbolValue);
 console.log("Object:", typeof student);
 
 
-// =====================================
+
 // 5. STUDENT INFORMATION
-// =====================================
+
 
 document.getElementById("name").textContent = student.name;
 document.getElementById("rollNumber").textContent = "23481A12Q0";
@@ -126,9 +124,9 @@ document.getElementById("cgpa").textContent = "8.63";
 document.getElementById("year").textContent = "2026-2027";
 
 
-// =====================================
+
 // 6. ARRAYS AND ARRAY METHODS
-// =====================================
+
 
 let students = [
     "Akbar", "Rahul", "Priya", "Kiran", "Sneha",
