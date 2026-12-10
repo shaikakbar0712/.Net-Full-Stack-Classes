@@ -28,6 +28,18 @@
 // User.buy(new Footwear())
 // User.buy(new Colths());
 // User.buy(new GroceryItems())
+// class SendMessage{
+//     send(text:string):void;
+//     send(phoneNo:number):void;
+//     send(text?:string|number,phoneNo?:number|number){
+//         console.log("Text:",text)
+//         console.log("PHoneNO:",phoneNo);
+//     }
+// }
+// let m1=new SendMessage()
+// m1.send("hi")
+// m1.send("Hello")
+// m1.send(243256335464)
 class SendMessage {
     send(text, phoneNo) {
         console.log("Text:", text);
@@ -36,5 +48,5 @@ class SendMessage {
 }
 let m1 = new SendMessage();
 m1.send("hi");
-m1.send("Hello");
-m1.send(243256335464);
+m1.send(45678987654, 25);
+m1.send("634567876543", 25);
