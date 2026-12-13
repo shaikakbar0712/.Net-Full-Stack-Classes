@@ -129,8 +129,8 @@ document.getElementById("year").textContent = "2026-2027";
 
 
 let students = [
-    "Akbar", "Rahul", "Priya", "Kiran", "Sneha",
-    "Arjun", "Divya", "Ravi", "Anjali", "Suresh"
+    "Akbar", "Uday", "Madhan", "Kiran", "Abbu",
+    "Arjun", "Shankar", "Ravi", "Rani", "Trivi"
 ];
 
 console.log("\nARRAY METHODS");
@@ -143,7 +143,7 @@ document.getElementById("students").textContent = students.join(", ");
 // 1. push() - Adds element at the end
 
 let arr1 = [...students];
-arr1.push("Harika");
+arr1.push("Basha");
 console.log("push():", arr1);
 
 
@@ -164,7 +164,7 @@ console.log("shift():", arr3);
 // 4. unshift() - Adds element at the beginning
 
 let arr4 = [...students];
-arr4.unshift("Teja");
+arr4.unshift("Teju");
 console.log("unshift():", arr4);
 
 
@@ -176,18 +176,18 @@ console.log("slice():", students.slice(1, 4));
 // 6. splice() - Adds or removes elements
 
 let arr6 = [...students];
-arr6.splice(2, 2, "Varun");
+arr6.splice(2, 2, "Tharun");
 console.log("splice():", arr6);
 
 
 // 7. indexOf() - Returns element index
 
-console.log("indexOf():", students.indexOf("Priya"));
+console.log("indexOf():", students.indexOf("Trivi"));
 
 
 // 8. includes() - Checks element availability
 
-console.log("includes():", students.includes("Rahul"));
+console.log("includes():", students.includes("Madhan"));
 
 
 // 9. join() - Converts array into string
@@ -243,7 +243,7 @@ console.log("filter():", filteredNames);
 // 16. find() - Finds first matching element
 
 let foundStudent = students.find(function(name) {
-    return name.startsWith("S");
+    return name.startsWith("A");
 });
 
 console.log("find():", foundStudent);
