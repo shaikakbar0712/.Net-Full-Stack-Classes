@@ -17,6 +17,7 @@ function log(target: any, propertyKey: string, descriptor: PropertyDescriptor) {
   };
 }
 export class Employee {
+  // method decorator
   @log
   login(username: string, password: string) {
     console.log("emp logged in successfully");

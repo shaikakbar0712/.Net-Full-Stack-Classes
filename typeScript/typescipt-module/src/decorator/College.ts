@@ -2,6 +2,7 @@ function university(arg: Function) {
   console.log("university decorator executing");
   // console.log("Class Name", target);
 }
+// class decorator
 @university
 export class College {
   name: string;

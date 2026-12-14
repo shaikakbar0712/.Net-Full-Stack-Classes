@@ -22,8 +22,10 @@ function validate(target: any, propertyKey: string) {
   });
 }
 export class User {
+  //property decorator
   @validate
   username: string = "";
+  //property decorator
   @validate
   password: string = "user@123";
   login() {

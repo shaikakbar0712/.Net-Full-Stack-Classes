@@ -14,7 +14,7 @@ function validate(target, propertyKey) {
             return value;
         },
         set: function (newValue) {
-            if (propertyKey == 'username') {
+            if (propertyKey == "username") {
                 if (newValue.trim() === "") {
                     throw new Error("Username cannot be empty");
                 }
@@ -24,12 +24,14 @@ function validate(target, propertyKey) {
                     throw new Error("Password cannot be empty");
                 }
             }
-        }
+        },
     });
 }
 export class User {
     constructor() {
+        //property decorator
         this.username = "";
+        //property decorator
         this.password = "user@123";
     }
     login() {

@@ -23,6 +23,7 @@ function log(target, propertyKey, descriptor) {
     };
 }
 export class Employee {
+    // method decorator
     login(username, password) {
         console.log("emp logged in successfully");
     }

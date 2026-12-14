@@ -8,6 +8,7 @@ function university(arg) {
     console.log("university decorator executing");
     // console.log("Class Name", target);
 }
+// class decorator
 let College = class College {
     constructor(name) {
         this.name = name;
