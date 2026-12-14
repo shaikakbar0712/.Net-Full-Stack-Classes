@@ -1,7 +1,7 @@
 import Employee, { IEmployee } from "./models/Employee.js";
 import Manager from "./models/Manager.js";
 import { Department } from "./models/Department.js"
-import { EmployeeService } from "./types/EmployeeService.js";
+import { EmployeeService } from "./services/EmployeeService.js";
 
 console.log("=== 1. INITIALIZING SERVICES & DEPARTMENTS ===");
 const service = new EmployeeService();
@@ -14,12 +14,12 @@ service.addDepartment(product);
 
 console.log("\n=== 2. CREATING EMPLOYEES & VALIDATING @Required PROPERTIES ===");
 const emp1Data: IEmployee = {
-  id: "EMP-001",
-  name: "Aarav Sharma",
-  email: "aarav.sharma@company.com",
-  salary: 85000,
+  id: "EMP-1201",
+  name: "Akbar shaik",
+  email: "Akbar.shaik@company.com",
+  salary: 200000,
   isFullTime: true,
-  skills: ["TypeScript", "Node.js", "PostgreSQL"],
+  skills: ["TypeScript", "JavaScript", "SQL"],
   status: "Active",
   address: { city: "Hyderabad", country: "India" }
 };
@@ -28,14 +28,14 @@ const emp1 = new Employee(emp1Data);
 
 const mgr1 = new Manager({
   id: 1002,
-  name: "Priya Nair",
-  email: "priya.nair@company.com",
-  salary: 120000,
+  name: "Shaik nawab",
+  email: "Shaik.nawab@company.com",
+  salary: 150000,
   isFullTime: true,
-  skills: ["System Architecture", "Agile", "TypeScript"],
+  skills: ["FullStack", "Agile", "TypeScript"],
   status: "Active",
-  teamSize: 8,
-  bonusPercentage: 15
+  teamSize: 4,
+  bonusPercentage: 20
 });
 
 // Intentionally invalid employee (missing name and email) to trigger @Required error
