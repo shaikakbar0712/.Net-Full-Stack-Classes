@@ -1,0 +1,59 @@
+<h1>Product Details</h1>
+
+<div class="btn">
+  <h2>Filter Products based on Price :</h2>
+  <button (click)="applyFilters()">Apply Filters</button>
+</div>
+
+<div class="container">
+  <div class="product-table">
+    <table border="1" [cellPadding]="10" [cellSpacing]="0">
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Brand</th>
+          <th>Price</th>
+          <th>Ratings</th>
+          <th>Description</th>
+          <th>
+            Actions
+          </th>
+        </tr>
+      </thead>
+      <tbody>
+        @for (item of allProducts; track item) {
+        <tr>
+          <td>{{item.pName}}</td>
+          <td>{{item.brand}}</td>
+          <td>{{item.price}}</td>
+          <td>{{item.rating}}</td>
+          <td>{{item.description}}</td>
+          <td>
+            <button>Edit</button>
+            <button>Cancel</button>
+          </td>
+        </tr>
+        }
+      </tbody>
+    </table>
+  </div>
+
+  <div class="card">
+    <div class="card-header">
+      <img [src]=[productDetails.imageSrc] alt="">
+    </div>
+    <div class="card-body">
+
+      <h1>Name: {{productDetails.pName}}</h1>
+      <h1>Brand: {{productDetails.brand}}</h1>
+      <h1>Price: {{productDetails.price}}</h1>
+      <h1>Ratings: {{productDetails.rating}}</h1>
+
+    </div>
+    <div class="card-footer">
+      <p>
+        {{productDetails.description}}
+      </p>
+    </div>
+  </div>
+</div>
