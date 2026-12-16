@@ -1,11 +1,19 @@
-
-<div>
+<div class="login-container">
   <h1>Login</h1>
+
   <label for="">Username:</label>
-  <input type="text" placeholder="Enter your name"><br><br>
+  <input type="text" [(ngModel)]="userDetails.userName" placeholder="Enter your name"> <br><br>
   <label for="">Password:</label>
-  <input type="password" placeholder="Enter Password">
+  <input type="password" [(ngModel)]="userDetails.password" placeholder="Enter Password"> <br><br>
+  <label for="">Role:</label>
+
+  <select [(ngModel)]="userDetails.role">
+    <option value="NA">Choose Role</option>
+    <option value="admin">admin</option>
+    <option value="user">user</option>
+  </select>
   <br><br>
-  <button>Login</button>
+  
+  <button (click)="handleSubmit()">Login</button>
   <button>Cancel</button>
 </div>
