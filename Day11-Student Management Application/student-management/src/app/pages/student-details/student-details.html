@@ -1,0 +1,27 @@
+@if (studentDetails) {
+
+<div class="details">
+
+  <img [src]="studentDetails.imageUrl" alt="Student Image">
+
+  <h1>{{studentDetails.name}}</h1>
+
+  <p>Student ID: {{studentDetails.id}}</p>
+
+  <p>Roll Number: {{studentDetails.rollNumber}}</p>
+
+  <p>Department: {{studentDetails.department}}</p>
+
+  <p>Email: {{studentDetails.email}}</p>
+
+  <p>Year: {{studentDetails.year}}</p>
+
+</div>
+
+}
+@else {
+<div class="Notfound">
+  <h2>Student Not Found....!</h2>
+  <p>Please check the student details and try again....!</p>
+</div>
+}

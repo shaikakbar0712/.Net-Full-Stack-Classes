@@ -1,0 +1,42 @@
+/* header {
+  background-color: darkblue;
+  color: white;
+  padding: 15px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+
+}
+nav ol{
+  list-style: none;
+}
+
+nav a {
+  color: white;
+  text-decoration: none;
+  margin: 15px;
+  font-size: 18px;
+} */
+
+header, nav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background-color: #1e293b;
+  color: #ffffff;
+  padding: 20px 30px;
+}
+li{
+   list-style: none;
+}
+a {
+  color: #cbd5e1;
+  text-decoration: none;
+  margin-left: 20px;
+  font-weight: 500;
+  transition: color 0.2s ease;
+}
+
+a:hover, a.active {
+  color: yellow;
+}
