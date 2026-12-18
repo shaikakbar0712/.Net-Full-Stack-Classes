@@ -1,0 +1,13 @@
+
+.login-container {
+  max-width: 450px;
+  margin: 40px auto;
+}
+
+.card {
+  border-radius: 12px;
+}
+
+label {
+  font-weight: bold;
+}
