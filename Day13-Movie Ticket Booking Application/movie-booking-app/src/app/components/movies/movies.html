@@ -1,0 +1,129 @@
+
+<div class="container my-5">
+
+  <h2 class="text-center fw-bold mb-4">
+    Explore Movies
+  </h2>
+
+  <!-- Movie Filters -->
+
+  <div class="row mb-4">
+
+    <!-- Language Filter -->
+
+    <div class="col-md-5 mb-3">
+
+      <label class="form-label fw-bold">
+        Filter By Language
+      </label>
+
+      <select class="form-select"
+              [(ngModel)]="selectedLanguage">
+
+        <option value="All">All Languages</option>
+
+        <option *ngFor="let lang of availableLanguages"
+                [value]="lang">
+
+          {{ lang }}
+
+        </option>
+
+      </select>
+
+    </div>
+
+    <!-- Status Filter -->
+
+    <div class="col-md-5 mb-3">
+
+      <label class="form-label fw-bold">
+        Filter By Status
+      </label>
+
+      <select class="form-select"
+              [(ngModel)]="selectedStatus">
+
+        <option value="All">All Status</option>
+
+        <option value="Now Showing">Now Showing</option>
+
+        <option value="Coming Soon">Coming Soon</option>
+
+        <option value="Housefull">Housefull</option>
+
+      </select>
+
+    </div>
+
+    <!-- Reset Button -->
+
+    <div class="col-md-2 d-flex align-items-end mb-3">
+
+      <button class="btn btn-secondary w-100"
+              (click)="resetFilters()">
+
+        Reset
+
+      </button>
+
+    </div>
+
+  </div>
+
+  <!-- Movie Cards -->
+
+  <div class="row">
+
+    <ng-container *ngIf="filteredMovies.length > 0; else noMovies">
+
+      <div class="col-lg-3 col-md-6 mb-4"
+           *ngFor="let movie of filteredMovies">
+
+        <app-movie-card
+          [movie]="movie"
+          [showTimings]="showTimings"
+          (book)="bookMovie($event)">
+        </app-movie-card>
+
+      </div>
+
+    </ng-container>
+
+    <!-- No Movies Found -->
+
+    <ng-template #noMovies>
+
+      <div class="col-12">
+
+        <div class="alert alert-warning text-center">
+
+          No Movies Found
+
+        </div>
+
+      </div>
+
+    </ng-template>
+
+  </div>
+
+  <!-- Selected Movie JSON Debugging -->
+
+  <div class="card mt-4" *ngIf="selectedMovie">
+
+    <div class="card-header bg-dark text-white">
+
+      Selected Movie Information (JSON)
+
+    </div>
+
+    <div class="card-body">
+
+      <pre>{{ selectedMovie | json }}</pre>
+
+    </div>
+
+  </div>
+
+</div>

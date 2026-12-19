@@ -1,0 +1,152 @@
+<div class="card h-100 shadow-sm" appMovieHighlight [appTrendingMovie]="movie.rating" [appFlopMovies]="movie.rating">
+
+  <!-- Movie Poster -->
+  <img [src]="movie.moviePoster" class="card-img-top" [alt]="movie.movieName" style="height: 280px; object-fit: cover;">
+
+  <div class="card-body">
+
+    <!-- Movie Name -->
+    <h5 class="card-title fw-bold">
+      {{ movie.movieName | uppercase }}
+    </h5>
+
+    <!-- Movie Status -->
+    <span class="badge" [ngClass]="{
+      'bg-success': movie.status === 'Now Showing',
+      'bg-warning text-dark': movie.status === 'Coming Soon',
+      'bg-danger': movie.status === 'Housefull'
+    }">
+      {{ movie.status }}
+    </span>
+
+    <!-- Status Messages using ngSwitch -->
+    <div [ngSwitch]="movie.status" class="mt-2">
+
+      <p *ngSwitchCase="'Now Showing'" class="text-success fw-bold">
+        Book Your Tickets
+      </p>
+
+      <p *ngSwitchCase="'Coming Soon'" class="text-warning fw-bold">
+        Releasing Soon
+      </p>
+
+      <p *ngSwitchCase="'Housefull'" class="text-danger fw-bold">
+        Tickets Unavailable
+      </p>
+
+    </div>
+
+    <!-- Movie Information -->
+    <p class="mb-1">
+      <strong>Language:</strong>
+      {{ movie.language | lowercase }}
+    </p>
+
+    <p class="mb-1">
+      <strong>Genre:</strong>
+      {{ movie.genre | titlecase }}
+    </p>
+
+    <p class="mb-1">
+      <strong>Release Date:</strong>
+      {{ movie.releaseDate | date:'dd-MM-yyyy' }}
+    </p>
+
+    <p class="mb-1">
+      <strong>Duration:</strong>
+      {{ movie.duration | movieDuration }}
+    </p>
+
+    <!-- Rating using ngStyle -->
+    <p class="mb-1">
+      <strong>Rating:</strong>
+
+      <span [ngStyle]="{
+        'color': ratingColor,
+        'font-weight': 'bold'
+      }">
+        {{ movie.rating | number:'1.1-1' }} / 10
+      </span>
+    </p>
+
+    <!-- Ticket Price and Discount -->
+    <p class="mb-1">
+      <strong>Ticket Price:</strong>
+
+      <span [ngStyle]="{
+        'color': movie.discount > 0 ? 'green' : 'black',
+        'font-weight': 'bold'
+      }">
+        {{ movie.ticketPrice | currency:'INR':'symbol':'1.0-0' }}
+      </span>
+    </p>
+
+    <p class="mb-1">
+      <strong>Discount:</strong>
+      {{ movie.discount / 100 | percent }}
+    </p>
+
+    <p class="mb-1 text-success fw-bold">
+      Final Price:
+      {{ (movie.ticketPrice | discount:movie.discount) | currency:'INR':'symbol':'1.0-0' }}
+    </p>
+
+    <!-- Description using slice -->
+    <p class="mt-2">
+      {{ movie.description | slice:0:100 }}...
+    </p>
+
+    <!-- Available Seats -->
+    <p class="mb-1">
+      <strong>Available Seats:</strong>
+      {{ movie.availableSeats }}
+    </p>
+
+    <!-- Progress Bar -->
+    <div class="progress mb-3" style="height: 10px;">
+
+      <div class="progress-bar" role="progressbar" [style.width.%]="movie.availableSeats / 50 * 100" [ngClass]="{
+             'bg-success': movie.availableSeats > 20,
+             'bg-warning': movie.availableSeats > 0 && movie.availableSeats <= 20,
+             'bg-danger': movie.availableSeats === 0
+           }">
+      </div>
+
+    </div>
+
+    <!-- Available Show Timings -->
+    <label class="form-label fw-bold">
+      Select Show Time
+    </label>
+
+    <select class="form-select mb-3" [(ngModel)]="selectedTiming">
+
+      <option *ngFor="let timing of showTimings" [value]="timing">
+        {{ timing }}
+      </option>
+
+    </select>
+
+    <!-- Booking Conditions -->
+    <div *ngIf="movie.availableSeats === 0" class="alert alert-danger p-2 text-center">
+      Sold Out
+    </div>
+
+    <div *ngIf="movie.status === 'Coming Soon'" class="alert alert-warning p-2 text-center">
+      Advance Booking Not Started
+    </div>
+
+    <!-- Book Now Button -->
+    <button *ngIf="movie.availableSeats > 0 && movie.status === 'Now Showing'" class="btn btn-primary w-100"
+      (click)="bookTicket()">
+      Book Now
+    </button>
+
+    <!-- Discounted Price Information -->
+    <small class="text-muted d-block mt-2">
+      Duration: {{ movie.duration }} minutes
+    </small>
+
+  </div>
+
+</div>
