@@ -1,4 +1,5 @@
-import { Component, OnInit, inject } from '@angular/core';
+import { Component, OnInit, ChangeDetectorRef, inject } from '@angular/core';
+
 import { FormsModule } from '@angular/forms';
 
 import { ShowService } from '../../services/show';
@@ -9,9 +10,11 @@ import { ShowCard } from '../../components/show-card/show-card';
   selector: 'app-shows',
   imports: [FormsModule, ShowCard],
   templateUrl: './shows.html',
+  styleUrl: './shows.css',
 })
 export class Shows implements OnInit {
   private showService = inject(ShowService);
+  private cdr = inject(ChangeDetectorRef);
 
   allShows: Show[] = [];
   baseShows: Show[] = [];
@@ -36,34 +39,43 @@ export class Shows implements OnInit {
   getAllShows(): void {
     this.loading = true;
     this.errorMessage = '';
+    this.cdr.markForCheck();
 
     this.showService.getAllShows().subscribe({
       next: (data) => {
-        try {
-          this.allShows = data;
-          this.baseShows = data;
-
-          this.languages = [
-            ...new Set(
-              data.map((show) => show.language).filter((value): value is string => !!value),
-            ),
-          ].sort();
-
-          this.genres = [...new Set(data.flatMap((show) => show.genres ?? []))].sort();
-
-          this.applyFilters();
-        } catch (error) {
-          console.error('Error processing TV shows:', error);
-          this.errorMessage = 'Unable to process TV show data.';
-        } finally {
+        if (!Array.isArray(data)) {
+          this.errorMessage = 'Invalid data received from API.';
           this.loading = false;
+          this.cdr.markForCheck();
+          return;
         }
+
+        this.allShows = data;
+        this.baseShows = data;
+
+        this.languages = [
+          ...new Set(data.map((show) => show.language).filter((value): value is string => !!value)),
+        ].sort();
+
+        this.genres = [...new Set(data.flatMap((show) => show.genres ?? []))].sort();
+
+        this.applyFilters();
+
+        this.loading = false;
+
+        console.log('API Response:', data.length);
+        console.log('Filtered Shows:', this.filteredShows.length);
+
+        this.cdr.markForCheck();
       },
 
       error: (error) => {
         console.error('API Error:', error);
-        this.errorMessage = 'Unable to load TV shows. Please try again.';
+
+        this.errorMessage = 'Unable to load TV shows.';
         this.loading = false;
+
+        this.cdr.markForCheck();
       },
     });
   }
@@ -77,18 +89,25 @@ export class Shows implements OnInit {
 
     this.loading = true;
     this.errorMessage = '';
+    this.cdr.markForCheck();
 
     this.showService.searchShows(this.searchText.trim()).subscribe({
       next: (data) => {
         this.baseShows = data.map((item) => item.show);
+
         this.applyFilters();
+
         this.loading = false;
+        this.cdr.markForCheck();
       },
 
       error: (error) => {
         console.error('Search Error:', error);
+
         this.errorMessage = 'Unable to search TV shows.';
         this.loading = false;
+
+        this.cdr.markForCheck();
       },
     });
   }
@@ -103,8 +122,7 @@ export class Shows implements OnInit {
 
       const ratingMatch =
         !this.selectedRating ||
-        (rating !== null &&
-          rating !== undefined &&
+        (rating != null &&
           (this.selectedRating === 'high'
             ? rating >= 8
             : this.selectedRating === 'medium'

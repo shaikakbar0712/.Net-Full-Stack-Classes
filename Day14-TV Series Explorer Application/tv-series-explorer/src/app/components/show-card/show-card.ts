@@ -20,6 +20,7 @@ import { ShowStatusPipe } from '../../pipes/show-status/show-status-pipe';
     ShowStatusPipe,
   ],
   templateUrl: './show-card.html',
+   styleUrl: './show-card.css',
 })
 export class ShowCard {
   @Input() show!: Show;

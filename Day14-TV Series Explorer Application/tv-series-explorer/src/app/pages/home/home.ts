@@ -4,8 +4,7 @@ import { RouterLink } from '@angular/router';
 @Component({
   imports: [RouterLink],
   selector: 'app-home',
-  templateUrl: './home.html'
+  templateUrl: './home.html',
+  styleUrl: './home.css',
 })
-export class Home {
-
-}
+export class Home {}

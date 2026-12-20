@@ -1,0 +1,180 @@
+
+.details-page {
+  min-height: 100vh;
+  background: #141414;
+  color: white;
+}
+
+.details-card {
+  background: #202020;
+  border-radius: 6px;
+  overflow: hidden;
+  border: 1px solid #333;
+}
+
+.details-poster {
+  width: 100%;
+  height: 100%;
+  min-height: 500px;
+  object-fit: cover;
+  display: block;
+}
+
+.details-content {
+  padding: 35px;
+}
+
+.back-link {
+  display: inline-block;
+  color: #aaa;
+  text-decoration: none;
+  font-size: 14px;
+  margin-bottom: 25px;
+}
+
+.back-link:hover {
+  color: white;
+}
+
+.details-content h1 {
+  font-size: 35px;
+  font-weight: 750;
+  margin-bottom: 20px;
+}
+
+.rating-row {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 30px;
+}
+
+.rating-badge {
+  background: #e50914;
+  color: white;
+  padding: 7px 12px;
+  border-radius: 4px;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.status-badge {
+  background: #333;
+  color: white;
+  padding: 7px 12px;
+  border-radius: 4px;
+  font-size: 13px;
+}
+
+.rating-label {
+  color: #aaa;
+  font-size: 13px;
+}
+
+.details-content h5 {
+  font-weight: 650;
+  margin-bottom: 12px;
+}
+
+.description {
+  color: #bbb;
+  line-height: 1.8;
+  margin-bottom: 30px;
+}
+
+.details-info {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 22px;
+  margin-bottom: 30px;
+}
+
+.details-info div {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.details-info span {
+  color: #999;
+  font-size: 13px;
+}
+
+.details-info strong {
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.action-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.official-btn,
+.episodes-btn,
+.back-btn {
+  text-decoration: none;
+  padding: 11px 18px;
+  border-radius: 4px;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.official-btn {
+  color: white;
+  background: #333;
+}
+
+.episodes-btn,
+.back-btn {
+  color: white;
+  background: #e50914;
+}
+
+.official-btn:hover {
+  background: #484848;
+  color: white;
+}
+
+.episodes-btn:hover,
+.back-btn:hover {
+  background: #b80710;
+  color: white;
+}
+
+.loading-container,
+.error-container {
+  text-align: center;
+  padding: 80px 20px;
+}
+
+.loading-container p {
+  color: #aaa;
+  margin-top: 15px;
+}
+
+.error-container p {
+  color: #aaa;
+  margin: 15px 0;
+}
+
+@media (max-width: 767px) {
+  .details-poster {
+    min-height: 350px;
+    max-height: 450px;
+  }
+
+  .details-content {
+    padding: 22px;
+  }
+
+  .details-content h1 {
+    font-size: 27px;
+  }
+
+  .details-info {
+    grid-template-columns: 1fr 1fr;
+  }
+}

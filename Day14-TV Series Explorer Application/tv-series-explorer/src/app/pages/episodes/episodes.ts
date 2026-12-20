@@ -1,16 +1,19 @@
-import { Component, OnInit, inject } from '@angular/core';
+import { Component, OnInit, ChangeDetectorRef, inject } from '@angular/core';
 import { ActivatedRoute, RouterLink } from '@angular/router';
 
 import { ShowService } from '../../services/show';
 import { Episode } from '../../models/show-model';
+
 @Component({
   selector: 'app-episodes',
   imports: [RouterLink],
   templateUrl: './episodes.html',
+  styleUrl: './episodes.css',
 })
 export class Episodes implements OnInit {
   private route = inject(ActivatedRoute);
   private showService = inject(ShowService);
+  private cdr = inject(ChangeDetectorRef);
 
   episodes: Episode[] = [];
   filteredEpisodes: Episode[] = [];
@@ -19,7 +22,6 @@ export class Episodes implements OnInit {
   selectedSeason = 'all';
 
   showId = 0;
-  showName = '';
 
   loading = true;
   errorMessage = '';
@@ -27,9 +29,10 @@ export class Episodes implements OnInit {
   ngOnInit(): void {
     this.showId = Number(this.route.snapshot.paramMap.get('id'));
 
-    if (!this.showId) {
+    if (!this.showId || isNaN(this.showId)) {
       this.errorMessage = 'Invalid show ID.';
       this.loading = false;
+      this.cdr.markForCheck();
       return;
     }
 
@@ -47,12 +50,19 @@ export class Episodes implements OnInit {
         this.seasons = [...new Set(data.map((episode) => episode.season))].sort((a, b) => a - b);
 
         this.applySeasonFilter();
+
         this.loading = false;
+        this.cdr.markForCheck();
+
+        console.log('Episodes:', data);
       },
 
-      error: () => {
+      error: (error) => {
+        console.error('Episodes API Error:', error);
+
         this.errorMessage = 'Unable to load episodes. Please try again.';
         this.loading = false;
+        this.cdr.markForCheck();
       },
     });
   }

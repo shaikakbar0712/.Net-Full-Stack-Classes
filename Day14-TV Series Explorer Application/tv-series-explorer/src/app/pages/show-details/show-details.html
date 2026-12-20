@@ -1,109 +1,106 @@
-<div class="container my-5">
+<div class="details-page">
+  <div class="container py-5">
 
-  <!-- Loading -->
-  @if (loading) {
-  <div class="text-center my-5">
-    <div class="spinner-border text-primary" role="status"></div>
-    <p class="mt-2">Loading show details...</p>
-  </div>
-  }
-
-  <!-- Error -->
-  @if (errorMessage) {
-  <div class="alert alert-danger text-center">
-    {{ errorMessage }}
-  </div>
-
-  <div class="text-center">
-    <a routerLink="/shows" class="btn btn-primary">
-      Back to Shows
-    </a>
-  </div>
-  }
-
-  <!-- Show Details -->
-  @if (show && !loading) {
-
-  <div class="row g-4">
-
-    <!-- Show Poster -->
-    <div class="col-md-4">
-      <img [src]="show.image?.original || show.image?.medium || 'https://placehold.co/400x600?text=No+Image'"
-        [alt]="show.name" class="img-fluid rounded shadow w-100">
+    <!-- Loading -->
+    @if (loading) {
+    <div class="loading-container">
+      <div class="spinner-border text-danger"></div>
+      <p>Loading show details...</p>
     </div>
+    }
 
-    <!-- Show Information -->
-    <div class="col-md-8">
-
-      <h2 class="fw-bold mb-3">
-        {{ show.name }}
-      </h2>
-
-      <!-- Rating and Status -->
-      <div class="mb-3">
-
-        <span class="badge bg-warning text-dark me-2">
-          Rating: {{ show.rating?.average ?? 'Not Rated' }}
-        </span>
-
-        <span class="badge bg-primary">
-          {{ show.status || 'Unknown' }}
-        </span>
-
-      </div>
-
-      <!-- Description -->
-      <h5 class="fw-bold">Description</h5>
-
-      <div [innerHTML]="show.summary || 'No description available.'" class="mb-4">
-      </div>
-
-      <!-- Details -->
-      <div class="row mb-3">
-
-        <div class="col-sm-6 mb-3">
-          <strong>Language:</strong>
-          <p>{{ show.language || 'Not Available' }}</p>
-        </div>
-
-        <div class="col-sm-6 mb-3">
-          <strong>Runtime:</strong>
-          <p>{{ show.runtime ? show.runtime + ' minutes' : 'Not Available' }}</p>
-        </div>
-
-        <div class="col-sm-6 mb-3">
-          <strong>Genres:</strong>
-          <p>
-            {{ show.genres.length ? show.genres.join(', ') : 'Not Available' }}
-          </p>
-        </div>
-
-        <div class="col-sm-6 mb-3">
-          <strong>Premiered:</strong>
-          <p>{{ show.premiered || 'Not Available' }}</p>
-        </div>
-
-      </div>
-
-      <!-- Official Website -->
-      @if (show.officialSite) {
-      <a [href]="show.officialSite" target="_blank" rel="noopener noreferrer" class="btn btn-outline-primary me-2 mb-2">
-        Official Website
-      </a>
-      }
-
-      <!-- Episodes Button -->
-      <a [routerLink]="['/shows', show.id, 'episodes']" class="btn btn-success me-2 mb-2">
-        View Episodes
-      </a>
-
-      <!-- Back Button -->
-      <a routerLink="/shows" class="btn btn-secondary mb-2">
-        Back to Shows
-      </a>
-
+    <!-- Error -->
+    @if (errorMessage && !loading) {
+    <div class="error-container">
+      <h4>Unable to load show</h4>
+      <p>{{ errorMessage }}</p>
+      <a routerLink="/shows" class="back-btn">Back to Shows</a>
     </div>
-  </div>
-  }
+    }
 
+    <!-- Show Details -->
+    @if (show && !loading) {
+    <div class="details-card">
+
+      <div class="row g-0">
+
+        <!-- Poster -->
+        <div class="col-md-4">
+          <img [src]="show.image?.original || show.image?.medium || 'https://placehold.co/400x600?text=No+Image'"
+            [alt]="show.name" class="details-poster">
+        </div>
+
+        <!-- Information -->
+        <div class="col-md-8">
+          <div class="details-content">
+
+            <a routerLink="/shows" class="back-link">
+              ← Back to Shows
+            </a>
+
+            <h1>{{ show.name }}</h1>
+
+            <div class="rating-row">
+              <span class="rating-badge">
+                ★ {{ show.rating?.average ?? 'N/A' }}
+              </span>
+
+              <span class="status-badge">
+                {{ show.status | showStatus }}
+              </span>
+
+              <span class="rating-label">
+                {{ show.rating?.average | ratingStatus }}
+              </span>
+            </div>
+
+            <h5>Description</h5>
+
+            <div class="description" [innerHTML]="show.summary || 'No description available.'">
+            </div>
+
+            <div class="details-info">
+              <div>
+                <span>Language</span>
+                <strong>{{ show.language || 'Not Available' }}</strong>
+              </div>
+
+              <div>
+                <span>Runtime</span>
+                <strong>{{ show.runtime | runtimeFormat }}</strong>
+              </div>
+
+              <div>
+                <span>Genres</span>
+                <strong>{{ show.genres | genreFormat }}</strong>
+              </div>
+
+              <div>
+                <span>Premiered</span>
+                <strong>{{ show.premiered || 'Not Available' }}</strong>
+              </div>
+            </div>
+
+            <div class="action-buttons">
+
+              @if (show.officialSite) {
+              <a [href]="show.officialSite" target="_blank" rel="noopener noreferrer" class="official-btn">
+                Official Website
+              </a>
+              }
+
+              <a [routerLink]="['/shows', show.id, 'episodes']" class="episodes-btn">
+                View Episodes
+              </a>
+
+            </div>
+
+          </div>
+        </div>
+
+      </div>
+    </div>
+    }
+
+  </div>
 </div>
