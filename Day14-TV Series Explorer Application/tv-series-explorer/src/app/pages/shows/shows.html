@@ -1,0 +1,141 @@
+<div class="container mt-4 mb-5">
+
+  <!-- Heading -->
+  <h2 class="text-center text-primary fw-bold mb-4">
+    Explore TV Shows
+  </h2>
+
+  <!-- Search -->
+  <div class="row mb-4">
+    <div class="col-md-8 mx-auto">
+
+      <div class="input-group">
+        <input type="text" class="form-control" placeholder="Search TV shows..." [(ngModel)]="searchText"
+          (keyup.enter)="searchShows()">
+
+        <button class="btn btn-primary" (click)="searchShows()">
+          Search
+        </button>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- Filters -->
+  <div class="card shadow-sm mb-4">
+    <div class="card-body">
+
+      <h5 class="fw-bold mb-3">Filter Shows</h5>
+
+      <div class="row g-3">
+
+        <!-- Language -->
+        <div class="col-md-3">
+          <select class="form-select" [(ngModel)]="selectedLanguage" (change)="applyFilters()">
+            <option value="">All Languages</option>
+
+            @for (language of languages; track language) {
+            <option [value]="language">
+              {{ language }}
+            </option>
+            }
+          </select>
+        </div>
+
+        <!-- Genre -->
+        <div class="col-md-3">
+          <select class="form-select" [(ngModel)]="selectedGenre" (change)="applyFilters()">
+            <option value="">All Genres</option>
+
+            @for (genre of genres; track genre) {
+            <option [value]="genre">
+              {{ genre }}
+            </option>
+            }
+          </select>
+        </div>
+
+        <!-- Rating -->
+        <div class="col-md-3">
+          <select class="form-select" [(ngModel)]="selectedRating" (change)="applyFilters()">
+            <option value="">All Ratings</option>
+            <option value="high">8 and Above</option>
+            <option value="medium">6 to Below 8</option>
+            <option value="low">Below 6</option>
+          </select>
+        </div>
+
+        <!-- Status -->
+        <div class="col-md-3">
+          <select class="form-select" [(ngModel)]="selectedStatus" (change)="applyFilters()">
+            <option value="">All Status</option>
+            <option value="Running">Running</option>
+            <option value="Ended">Ended</option>
+            <option value="To Be Determined">To Be Determined</option>
+            <option value="In Development">In Development</option>
+          </select>
+        </div>
+
+      </div>
+
+      <button class="btn btn-outline-secondary mt-3" (click)="clearFilters()">
+        Clear Filters
+      </button>
+
+    </div>
+  </div>
+
+  <!-- Loading -->
+  @if (loading) {
+  <div class="text-center my-5">
+    <div class="spinner-border text-primary" role="status">
+      <span class="visually-hidden">Loading...</span>
+    </div>
+
+    <p class="mt-2">Loading TV Shows...</p>
+  </div>
+  }
+
+  <!-- Error -->
+  @if (errorMessage && !loading) {
+  <div class="alert alert-danger text-center">
+    {{ errorMessage }}
+
+    <button class="btn btn-sm btn-outline-danger ms-2" (click)="searchText ? searchShows() : getAllShows()">
+      Retry
+    </button>
+  </div>
+  }
+
+  <!-- Show Cards -->
+  @if (!loading && !errorMessage && filteredShows.length > 0) {
+
+  <div class="row g-4">
+
+    @for (show of filteredShows; track show.id) {
+
+    <div class="col-12 col-sm-6 col-lg-4 col-xl-3">
+
+      <app-show-card [show]="show"></app-show-card>
+
+    </div>
+
+    }
+
+  </div>
+
+  }
+
+  <!-- No Shows Found -->
+  @if (!loading && !errorMessage && filteredShows.length === 0) {
+
+  <div class="alert alert-warning text-center mt-4">
+    <h5>No Shows Found</h5>
+    <p class="mb-0">
+      Try changing your search or filters.
+    </p>
+  </div>
+
+  }
+
+</div>

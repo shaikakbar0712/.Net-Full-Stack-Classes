@@ -1,0 +1,116 @@
+<div class="container my-5">
+
+  <!-- Heading -->
+  <div class="d-flex flex-wrap justify-content-between align-items-center mb-4">
+    <div>
+      <h2 class="fw-bold">TV Show Episodes</h2>
+      <p class="text-muted">Explore all available episodes.</p>
+    </div>
+
+    <a [routerLink]="['/shows', showId]" class="btn btn-outline-primary">
+      Back to Show Details
+    </a>
+  </div>
+
+  <!-- Season Filter -->
+  <div class="row mb-4">
+    <div class="col-md-4">
+      <label for="season" class="form-label fw-bold">
+        Filter by Season
+      </label>
+
+      <select id="season" class="form-select" [value]="selectedSeason"
+        (change)="onSeasonChange($any($event.target).value)">
+        <option value="all">All Seasons</option>
+
+        @for (season of seasons; track season) {
+        <option [value]="season">
+          Season {{ season }}
+        </option>
+        }
+      </select>
+    </div>
+  </div>
+
+  <!-- Loading -->
+  @if (loading) {
+  <div class="text-center my-5">
+    <div class="spinner-border text-primary" role="status"></div>
+    <p class="mt-2">Loading episodes...</p>
+  </div>
+  }
+
+  <!-- Error -->
+  @if (errorMessage) {
+  <div class="alert alert-danger">
+    {{ errorMessage }}
+  </div>
+
+  <button class="btn btn-primary" (click)="getEpisodes()">
+    Retry
+  </button>
+  }
+
+  <!-- Episodes -->
+  @if (!loading && !errorMessage && filteredEpisodes.length > 0) {
+
+  <div class="row g-4">
+
+    @for (episode of filteredEpisodes; track episode.id) {
+
+    <div class="col-sm-6 col-lg-4">
+
+      <div class="card h-100 shadow-sm">
+
+        <!-- Episode Image -->
+        <img [src]="episode.image?.medium || 'https://placehold.co/400x250?text=No+Image'" [alt]="episode.name"
+          class="card-img-top" style="height: 200px; object-fit: cover;">
+
+        <div class="card-body">
+
+          <h5 class="card-title fw-bold">
+            {{ episode.name }}
+          </h5>
+
+          <div class="mb-3">
+            <span class="badge bg-primary me-2">
+              Season {{ episode.season }}
+            </span>
+
+            <span class="badge bg-secondary">
+              Episode {{ episode.number ?? 'N/A' }}
+            </span>
+          </div>
+
+          <p class="text-muted mb-2">
+            <strong>Air Date:</strong>
+            {{ episode.airdate || 'Not Available' }}
+          </p>
+
+          <p class="text-muted mb-3">
+            <strong>Runtime:</strong>
+            {{ episode.runtime ? episode.runtime + ' minutes' : 'Not Available' }}
+          </p>
+
+          <div [innerHTML]="episode.summary || 'No description available.'">
+          </div>
+
+        </div>
+
+      </div>
+
+    </div>
+
+    }
+
+  </div>
+  }
+
+  <!-- No Episodes -->
+  @if (!loading && !errorMessage && filteredEpisodes.length === 0) {
+  <div class="alert alert-info text-center">
+    No episodes found for the selected season.
+  </div>
+  }
+
+</div>

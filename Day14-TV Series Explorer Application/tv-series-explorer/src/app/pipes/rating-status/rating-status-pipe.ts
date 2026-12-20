@@ -1,0 +1,14 @@
+import { Pipe, PipeTransform } from '@angular/core';
+
+@Pipe({
+  name: 'ratingStatus',
+  standalone: true,
+})
+export class RatingStatusPipe implements PipeTransform {
+  transform(rating: number | null | undefined): string {
+    if (rating == null) return 'Not Rated';
+    if (rating >= 8) return 'Excellent';
+    if (rating >= 6) return 'Good';
+    return 'Average';
+  }
+}
