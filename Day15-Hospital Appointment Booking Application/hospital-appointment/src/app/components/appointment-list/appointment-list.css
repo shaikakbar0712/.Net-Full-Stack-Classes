@@ -1,0 +1,34 @@
+.list-card {
+  border: none;
+  border-radius: 15px;
+}
+
+.section-title {
+  color: #123b65;
+  font-weight: 700;
+}
+
+.form-control,
+.form-select,
+.btn {
+  min-height: 44px;
+  border-radius: 8px;
+}
+
+.form-label {
+  font-weight: 600;
+}
+
+.empty-icon {
+  font-size: 45px;
+  margin-bottom: 12px;
+}
+
+.alert {
+  border: none;
+  border-radius: 12px;
+}
+
+.badge {
+  padding: 10px 14px;
+}

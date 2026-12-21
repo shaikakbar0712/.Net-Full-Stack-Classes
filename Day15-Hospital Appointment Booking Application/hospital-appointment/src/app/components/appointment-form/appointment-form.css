@@ -1,0 +1,46 @@
+.booking-card {
+  border: none;
+  border-radius: 15px;
+  overflow: hidden;
+}
+
+.booking-header {
+  background: linear-gradient(135deg, #0d6efd, #123b65);
+  color: white;
+  padding: 22px;
+}
+
+.form-label {
+  font-weight: 600;
+  color: #344054;
+}
+
+.form-control,
+.form-select {
+  min-height: 44px;
+  border-radius: 8px;
+}
+
+.form-control:focus,
+.form-select:focus {
+  border-color: #0d6efd;
+  box-shadow: 0 0 0 3px rgba(13, 110, 253, 0.12);
+}
+
+.text-danger {
+  margin-top: 5px;
+  font-size: 13px;
+}
+
+.btn {
+  padding: 10px 22px;
+  border-radius: 8px;
+}
+
+textarea {
+  resize: vertical;
+}
+
+.form-check-input {
+  cursor: pointer;
+}

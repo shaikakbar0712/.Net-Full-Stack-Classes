@@ -1,0 +1,86 @@
+<div class="container appointment-page py-5">
+
+  <!-- Page Heading -->
+
+  <div class="page-heading text-center mb-5">
+
+    <h1>Hospital Appointment Management</h1>
+
+    <p class="text-secondary">
+      Book, manage and track your hospital appointments.
+    </p>
+
+  </div>
+
+  <!-- Success Alert -->
+
+  <div *ngIf="successMessage" class="alert alert-success alert-dismissible" role="alert">
+
+    {{ successMessage }}
+
+    <button type="button" class="btn-close" (click)="closeMessage()">
+    </button>
+
+  </div>
+
+  <!-- Appointment Summary -->
+
+  <div class="mb-5">
+
+    <app-appointment-summary [appointments]="appointments">
+
+    </app-appointment-summary>
+
+  </div>
+
+  <!-- Parent Component Controls -->
+
+  <div class="card control-card shadow-sm mb-4">
+
+    <div class="card-body">
+
+      <h5 class="mb-3">
+        Appointment Form Controls
+      </h5>
+
+      <div class="d-flex gap-3 flex-wrap">
+
+        <button type="button" class="btn btn-outline-danger" (click)="clearAppointmentForm()">
+
+          Clear Appointment Form
+
+        </button>
+
+        <button type="button" class="btn btn-outline-primary" (click)="focusPatientName()">
+
+          Focus Patient Name
+
+        </button>
+
+      </div>
+
+    </div>
+
+  </div>
+
+  <!-- Appointment Form -->
+
+  <div class="mb-5">
+
+    <app-appointment-form (appointmentBooked)="addAppointment($event)">
+
+    </app-appointment-form>
+
+  </div>
+
+  <!-- Appointment List -->
+
+  <div class="mb-5">
+
+    <app-appointment-list [appointments]="appointments" (appointmentCancelled)="cancelAppointment($event)">
+
+    </app-appointment-list>
+
+  </div>
+
+</div>

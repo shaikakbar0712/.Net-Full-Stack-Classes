@@ -1,0 +1,97 @@
+<h3 class="section-title mb-4">
+  Appointment Summary
+</h3>
+
+<div class="row g-3">
+
+  <!-- Total Appointments -->
+
+  <div class="col-md-4">
+
+    <div class="card summary-card total-card shadow-sm">
+
+      <div class="card-body">
+
+        <div class="d-flex justify-content-between align-items-center">
+
+          <div>
+
+            <p class="mb-2">Total Appointments</p>
+
+            <h2 class="mb-0">
+              {{ totalAppointments }}
+            </h2>
+
+          </div>
+
+          <div class="summary-icon">📋</div>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </div>
+
+  <!-- Confirmed Appointments -->
+
+  <div class="col-md-4">
+
+    <div class="card summary-card confirmed-card shadow-sm">
+
+      <div class="card-body">
+
+        <div class="d-flex justify-content-between align-items-center">
+
+          <div>
+
+            <p class="mb-2">Confirmed Appointments</p>
+
+            <h2 class="mb-0">
+              {{ confirmedAppointments }}
+            </h2>
+
+          </div>
+
+          <div class="summary-icon">✓</div>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </div>
+
+  <!-- Cancelled Appointments -->
+
+  <div class="col-md-4">
+
+    <div class="card summary-card cancelled-card shadow-sm">
+
+      <div class="card-body">
+
+        <div class="d-flex justify-content-between align-items-center">
+
+          <div>
+
+            <p class="mb-2">Cancelled Appointments</p>
+
+            <h2 class="mb-0">
+              {{ cancelledAppointments }}
+            </h2>
+
+          </div>
+
+          <div class="summary-icon">✕</div>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</div>

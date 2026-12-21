@@ -1,0 +1,77 @@
+<footer class="hospital-footer">
+
+  <div class="container py-5">
+
+    <div class="row g-4">
+
+      <!-- Hospital Information -->
+
+      <div class="col-md-5">
+
+        <h4 class="fw-bold">
+          ✚ {{ hospitalName }}
+        </h4>
+
+        <p class="footer-text mt-3">
+
+          Providing quality healthcare with experienced doctors,
+          modern facilities and compassionate patient care.
+
+        </p>
+
+      </div>
+
+      <!-- Quick Links -->
+
+      <div class="col-md-3">
+
+        <h5>Quick Links</h5>
+
+        <a routerLink="/home" class="footer-link">
+          Home
+        </a>
+
+        <a routerLink="/appointments" class="footer-link">
+          Book Appointment
+        </a>
+
+      </div>
+
+      <!-- Contact Details -->
+
+      <div class="col-md-4">
+
+        <h5>Contact Information</h5>
+
+        <p class="footer-text mb-2">
+          📍 {{ address }}
+        </p>
+
+        <p class="footer-text mb-2">
+          ☎ {{ phone }}
+        </p>
+
+        <p class="footer-text mb-2">
+          ✉ {{ email }}
+        </p>
+
+        <p class="footer-text mb-0">
+          Open 24/7
+        </p>
+
+      </div>
+
+    </div>
+
+    <hr>
+
+    <p class="text-center footer-text mb-0">
+
+      © {{ currentYear }} {{ hospitalName }}.
+      All Rights Reserved.
+
+    </p>
+
+  </div>
+
+</footer>

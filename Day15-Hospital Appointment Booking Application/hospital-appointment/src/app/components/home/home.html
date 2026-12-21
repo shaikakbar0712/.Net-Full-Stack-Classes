@@ -1,0 +1,95 @@
+<div class="container page-container py-5">
+
+  <div class="row align-items-center">
+
+    <div class="col-md-6">
+
+      <span class="badge bg-primary mb-3">
+        Welcome to CityCare
+      </span>
+
+      <h1 class="hospital-title">
+        {{ hospitalName }}
+      </h1>
+
+      <h4 class="text-secondary mt-3">
+        Your Health, Our Priority
+      </h4>
+
+      <p class="lead mt-4">
+        {{ description }}
+      </p>
+
+      <p>
+        Book your appointment online and consult our
+        experienced medical specialists without unnecessary waiting.
+      </p>
+
+      <button class="btn btn-primary btn-lg mt-3" (click)="bookAppointment()">
+        Book Appointment
+      </button>
+
+    </div>
+
+    <div class="col-md-6 mt-4 mt-md-0">
+
+      <img [src]="hospitalImageUrl" alt="CityCare Hospital" class="img-fluid hospital-image shadow">
+
+    </div>
+
+  </div>
+
+  <div class="text-center mt-5 mb-4">
+    <h2 class="section-title">Our Services</h2>
+    <p class="text-secondary">
+      Committed to providing the best healthcare services.
+    </p>
+  </div>
+
+  <div class="row g-4 text-center">
+
+    <div class="col-md-4">
+      <div class="card service-card shadow-sm h-100 p-4">
+
+        <div class="service-icon">🚑</div>
+
+        <h4>24/7 Emergency</h4>
+
+        <p class="text-secondary mb-0">
+          Emergency medical assistance available around the clock.
+        </p>
+
+      </div>
+    </div>
+
+    <div class="col-md-4">
+      <div class="card service-card shadow-sm h-100 p-4">
+
+        <div class="service-icon">🩺</div>
+
+        <h4>Expert Doctors</h4>
+
+        <p class="text-secondary mb-0">
+          Experienced doctors across multiple medical departments.
+        </p>
+
+      </div>
+    </div>
+
+    <div class="col-md-4">
+      <div class="card service-card shadow-sm h-100 p-4">
+
+        <div class="service-icon">🏥</div>
+
+        <h4>Modern Facilities</h4>
+
+        <p class="text-secondary mb-0">
+          Advanced medical equipment and comfortable patient care.
+        </p>
+
+      </div>
+    </div>
+
+  </div>
+
+</div>
