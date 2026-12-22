@@ -1,0 +1,39 @@
+.card {
+  border: none;
+  border-radius: 10px;
+}
+
+.card-header {
+  padding: 15px 20px;
+}
+
+.card-body {
+  padding: 25px;
+}
+
+.form-label {
+  font-weight: 600;
+}
+
+.form-control,
+.form-select {
+  min-height: 42px;
+}
+
+textarea.form-control {
+  min-height: 80px;
+}
+
+.skill-row {
+  padding: 15px;
+  border: 1px solid #eeeeee;
+  border-radius: 8px;
+}
+
+.project-row {
+  background-color: #fafafa;
+}
+
+button:disabled {
+  cursor: not-allowed;
+}
