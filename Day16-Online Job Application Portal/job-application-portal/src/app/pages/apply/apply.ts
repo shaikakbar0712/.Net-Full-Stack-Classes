@@ -24,7 +24,6 @@ import { minimumAgeValidator } from '../../validators/age.validator';
 import { usernameValidator } from '../../validators/username.validator';
 
 // Prevent duplicate skill names
-
 function noDuplicateSkillsValidator(): ValidatorFn {
   return (control: AbstractControl): ValidationErrors | null => {
     if (!(control instanceof FormArray)) {
@@ -78,7 +77,6 @@ export class Apply implements OnInit {
   currentYear = new Date().getFullYear();
 
   // Main Reactive Form
-
   applicationForm: FormGroup = this.fb.group({
     personalInformation: this.fb.group({
       fullName: [
@@ -170,7 +168,6 @@ export class Apply implements OnInit {
   }
 
   // Nested FormGroup getters
-
   get personalInformation(): FormGroup {
     return this.applicationForm.get('personalInformation') as FormGroup;
   }
@@ -188,7 +185,6 @@ export class Apply implements OnInit {
   }
 
   // FormArray getters
-
   get skills(): FormArray {
     return this.applicationForm.get('skills') as FormArray;
   }
@@ -198,7 +194,6 @@ export class Apply implements OnInit {
   }
 
   // Create skill FormGroup
-
   createSkill(): FormGroup {
     return this.fb.group({
       skillName: new FormControl('', Validators.required),
@@ -208,7 +203,6 @@ export class Apply implements OnInit {
   }
 
   // Create project FormGroup
-
   createProject(): FormGroup {
     return this.fb.group({
       projectTitle: ['', Validators.required],
@@ -225,7 +219,6 @@ export class Apply implements OnInit {
   }
 
   // Add skill
-
   addSkill(): void {
     if (this.skills.length < 10) {
       this.skills.push(this.createSkill());
@@ -233,7 +226,6 @@ export class Apply implements OnInit {
   }
 
   // Remove skill
-
   removeSkill(index: number): void {
     if (this.skills.length > 1) {
       this.skills.removeAt(index);
@@ -241,19 +233,16 @@ export class Apply implements OnInit {
   }
 
   // Add project
-
   addProject(): void {
     this.projects.push(this.createProject());
   }
 
   // Remove project
-
   removeProject(index: number): void {
     this.projects.removeAt(index);
   }
 
   // Dynamic experience validators
-
   updateExperienceValidators(): void {
     const experienceType = this.professionalInformation.get('experienceType')?.value;
 
@@ -285,25 +274,21 @@ export class Apply implements OnInit {
   }
 
   // Check whether validation message should appear
-
   shouldShowError(control: AbstractControl | null): boolean {
     return !!control && control.invalid && (control.touched || control.dirty || this.submitted);
   }
 
   // Check whether valid styling should appear
-
   shouldShowSuccess(control: AbstractControl | null): boolean {
     return !!control && control.valid && (control.touched || control.dirty);
   }
 
   // Get a control from a FormGroup
-
   getControl(group: FormGroup, controlName: string): AbstractControl | null {
     return group.get(controlName);
   }
 
   // Set complete sample form values
-
   loadSampleData(): void {
     this.skills.clear();
     this.skills.push(this.createSkill());
@@ -369,16 +354,26 @@ export class Apply implements OnInit {
     this.updateExperienceValidators();
   }
 
-  // Demonstrate patchValue for selected personal fields
+  // Demonstrate patchValue for selected fields
+  // Demonstrate patchValue for selected fields
+demoPatchValue(): void {
+  this.applicationForm.patchValue({
+    personalInformation: {
+      fullName: 'Akbar Shaik',
+      email: 'akbar@gmail.com',
+    },
 
-  updatePersonalInformation(): void {
-    this.personalInformation.patchValue({
-      city: 'Hyderabad',
-    });
-  }
+    educationalInformation: {
+      qualification: 'B.Tech',
+    },
+
+    professionalInformation: {
+      jobRole: 'Full Stack Developer',
+    },
+  });
+}
 
   // Reset form
-
   resetForm(): void {
     this.applicationForm.reset();
 
@@ -403,7 +398,6 @@ export class Apply implements OnInit {
   }
 
   // Submit application
-
   submitApplication(): void {
     this.submitted = true;
 
@@ -414,11 +408,9 @@ export class Apply implements OnInit {
     }
 
     // Get the complete form values
-
     const formValue = this.applicationForm.getRawValue();
 
     // Password and confirmPassword are not stored
-
     const newApplication: NewJobApplication = {
       personalInformation: formValue.personalInformation,
 
@@ -437,15 +429,12 @@ export class Apply implements OnInit {
     };
 
     // Save application
-
     this.applicationService.addApplication(newApplication);
 
     // Show success message on the same page
-
     this.successMessage = 'Application submitted successfully!';
 
     // Reset form after successful submission
-
     this.applicationForm.reset();
 
     this.skills.clear();
