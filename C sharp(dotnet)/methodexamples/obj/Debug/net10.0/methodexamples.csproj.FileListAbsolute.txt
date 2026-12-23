@@ -1,0 +1,15 @@
+D:\.NetFullStack\C sharp(dotnet)\methodexamples\bin\Debug\net10.0\methodexamples.exe
+D:\.NetFullStack\C sharp(dotnet)\methodexamples\bin\Debug\net10.0\methodexamples.deps.json
+D:\.NetFullStack\C sharp(dotnet)\methodexamples\bin\Debug\net10.0\methodexamples.runtimeconfig.json
+D:\.NetFullStack\C sharp(dotnet)\methodexamples\bin\Debug\net10.0\methodexamples.dll
+D:\.NetFullStack\C sharp(dotnet)\methodexamples\bin\Debug\net10.0\methodexamples.pdb
+D:\.NetFullStack\C sharp(dotnet)\methodexamples\obj\Debug\net10.0\methodexamples.GeneratedMSBuildEditorConfig.editorconfig
+D:\.NetFullStack\C sharp(dotnet)\methodexamples\obj\Debug\net10.0\methodexamples.AssemblyInfoInputs.cache
+D:\.NetFullStack\C sharp(dotnet)\methodexamples\obj\Debug\net10.0\methodexamples.AssemblyInfo.cs
+D:\.NetFullStack\C sharp(dotnet)\methodexamples\obj\Debug\net10.0\methodexamples.csproj.CoreCompileInputs.cache
+D:\.NetFullStack\C sharp(dotnet)\methodexamples\obj\Debug\net10.0\methodexamples.sourcelink.json
+D:\.NetFullStack\C sharp(dotnet)\methodexamples\obj\Debug\net10.0\methodexamples.dll
+D:\.NetFullStack\C sharp(dotnet)\methodexamples\obj\Debug\net10.0\refint\methodexamples.dll
+D:\.NetFullStack\C sharp(dotnet)\methodexamples\obj\Debug\net10.0\methodexamples.pdb
+D:\.NetFullStack\C sharp(dotnet)\methodexamples\obj\Debug\net10.0\methodexamples.genruntimeconfig.cache
+D:\.NetFullStack\C sharp(dotnet)\methodexamples\obj\Debug\net10.0\ref\methodexamples.dll

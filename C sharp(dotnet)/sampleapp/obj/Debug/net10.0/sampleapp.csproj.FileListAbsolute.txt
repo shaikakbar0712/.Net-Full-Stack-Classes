@@ -1,0 +1,15 @@
+D:\.NetFullStack\C sharp(dotnet)\sampleapp\bin\Debug\net10.0\sampleapp.exe
+D:\.NetFullStack\C sharp(dotnet)\sampleapp\bin\Debug\net10.0\sampleapp.deps.json
+D:\.NetFullStack\C sharp(dotnet)\sampleapp\bin\Debug\net10.0\sampleapp.runtimeconfig.json
+D:\.NetFullStack\C sharp(dotnet)\sampleapp\bin\Debug\net10.0\sampleapp.dll
+D:\.NetFullStack\C sharp(dotnet)\sampleapp\bin\Debug\net10.0\sampleapp.pdb
+D:\.NetFullStack\C sharp(dotnet)\sampleapp\obj\Debug\net10.0\sampleapp.GeneratedMSBuildEditorConfig.editorconfig
+D:\.NetFullStack\C sharp(dotnet)\sampleapp\obj\Debug\net10.0\sampleapp.AssemblyInfoInputs.cache
+D:\.NetFullStack\C sharp(dotnet)\sampleapp\obj\Debug\net10.0\sampleapp.AssemblyInfo.cs
+D:\.NetFullStack\C sharp(dotnet)\sampleapp\obj\Debug\net10.0\sampleapp.csproj.CoreCompileInputs.cache
+D:\.NetFullStack\C sharp(dotnet)\sampleapp\obj\Debug\net10.0\sampleapp.sourcelink.json
+D:\.NetFullStack\C sharp(dotnet)\sampleapp\obj\Debug\net10.0\sampleapp.dll
+D:\.NetFullStack\C sharp(dotnet)\sampleapp\obj\Debug\net10.0\refint\sampleapp.dll
+D:\.NetFullStack\C sharp(dotnet)\sampleapp\obj\Debug\net10.0\sampleapp.pdb
+D:\.NetFullStack\C sharp(dotnet)\sampleapp\obj\Debug\net10.0\sampleapp.genruntimeconfig.cache
+D:\.NetFullStack\C sharp(dotnet)\sampleapp\obj\Debug\net10.0\ref\sampleapp.dll
