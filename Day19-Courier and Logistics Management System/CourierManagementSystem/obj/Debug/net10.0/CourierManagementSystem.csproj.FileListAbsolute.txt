@@ -1,0 +1,15 @@
+D:\.NetFullStack\Day19-Courier and Logistics Management System\CourierManagementSystem\bin\Debug\net10.0\CourierManagementSystem.exe
+D:\.NetFullStack\Day19-Courier and Logistics Management System\CourierManagementSystem\bin\Debug\net10.0\CourierManagementSystem.deps.json
+D:\.NetFullStack\Day19-Courier and Logistics Management System\CourierManagementSystem\bin\Debug\net10.0\CourierManagementSystem.runtimeconfig.json
+D:\.NetFullStack\Day19-Courier and Logistics Management System\CourierManagementSystem\bin\Debug\net10.0\CourierManagementSystem.dll
+D:\.NetFullStack\Day19-Courier and Logistics Management System\CourierManagementSystem\bin\Debug\net10.0\CourierManagementSystem.pdb
+D:\.NetFullStack\Day19-Courier and Logistics Management System\CourierManagementSystem\obj\Debug\net10.0\CourierManagementSystem.GeneratedMSBuildEditorConfig.editorconfig
+D:\.NetFullStack\Day19-Courier and Logistics Management System\CourierManagementSystem\obj\Debug\net10.0\CourierManagementSystem.AssemblyInfoInputs.cache
+D:\.NetFullStack\Day19-Courier and Logistics Management System\CourierManagementSystem\obj\Debug\net10.0\CourierManagementSystem.AssemblyInfo.cs
+D:\.NetFullStack\Day19-Courier and Logistics Management System\CourierManagementSystem\obj\Debug\net10.0\CourierManagementSystem.csproj.CoreCompileInputs.cache
+D:\.NetFullStack\Day19-Courier and Logistics Management System\CourierManagementSystem\obj\Debug\net10.0\CourierManagementSystem.sourcelink.json
+D:\.NetFullStack\Day19-Courier and Logistics Management System\CourierManagementSystem\obj\Debug\net10.0\CourierManagementSystem.dll
+D:\.NetFullStack\Day19-Courier and Logistics Management System\CourierManagementSystem\obj\Debug\net10.0\refint\CourierManagementSystem.dll
+D:\.NetFullStack\Day19-Courier and Logistics Management System\CourierManagementSystem\obj\Debug\net10.0\CourierManagementSystem.pdb
+D:\.NetFullStack\Day19-Courier and Logistics Management System\CourierManagementSystem\obj\Debug\net10.0\CourierManagementSystem.genruntimeconfig.cache
+D:\.NetFullStack\Day19-Courier and Logistics Management System\CourierManagementSystem\obj\Debug\net10.0\ref\CourierManagementSystem.dll
