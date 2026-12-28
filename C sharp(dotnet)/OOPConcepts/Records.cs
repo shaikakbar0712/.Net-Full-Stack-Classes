@@ -1,0 +1,1 @@
+public record Bank(string bName, long accNo,string brach );
