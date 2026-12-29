@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("collectionsapp")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+9018e2ee61b39053e5db9b8aeb3abbba729d7abb")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+74aa18102865f6b82ffcb5b61982041ccb48991a")]
 [assembly: System.Reflection.AssemblyProductAttribute("collectionsapp")]
 [assembly: System.Reflection.AssemblyTitleAttribute("collectionsapp")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]
