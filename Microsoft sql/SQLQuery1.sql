@@ -119,10 +119,154 @@ Select * from EMPLOYEES Order by Salary DESC;
 
 Select Distinct City from EMPLOYEES;
 
+--left join
+select a.accountNo, a.holderName,a.phone,b.bname
+from Banks b
+LEFT JOIN Account a
+ON a.bankId=b.bankId;
+
+--right join
+select a.accountNo, a.holderName,a.phone,b.bname
+from Banks b
+RIGHT JOIN Account a
+ON a.bankId=b.bankId;
 
 
+--CROSS JOIN -> returns the cartesian product of two tables
+select a.accountNo, a.holderName,a.phone,b.bname
+from Banks b
+CROSS JOIN Account a;
+
+--Projections -> projecting required columns instead of entire table
+select accountNo ACCOUNT_NO, holderName HOLDER_NAME, phone as PHONE_NO
+from Account;
+-- GROUP BY
+
+--select e.City,e.Email,d.DeptName,SUM(e.Salary) as TOTAL_SAL
+--from EMPLOYEES e
+--inner join Departments d
+--ON e.DeptId=d.DeptId
+--GROUP BY d.DeptName,e.City,e.Email;
+
+select e.City,d.DeptName,
+SUM(e.Salary) as TOTAL_SAL,
+AVG(e.Salary) as AVG_SAL,
+MAX(e.Salary) as MAX_SAL,
+MIN(e.Salary) as MIN_SAL,
+COUNT(e.City) as COUNT_OF_EMP
+from EMPLOYEES e
+inner join Departments d
+ON e.DeptId=d.DeptId
+GROUP BY d.DeptName,e.City;
+
+-- WAQRD all department names and totsl salary of each department who's depts total salary more than 2lakhs
+select d.DeptName,SUM(e.Salary) as TOT_SAL
+from EMPLOYEES e
+inner join Departments d
+ON e.DeptId=d.DeptId
+Group by d.DeptName
+having SUM(e.Salary)>10000;
+
+--TOP
+select TOP 3 *
+from EMPLOYEES;
+
+--off set and display number of next records
+
+select * 
+from EMPLOYEES
+order by EmpName ASC;
+
+select * 
+from EMPLOYEES
+order by EmpName ASC
+offset 5 rows
+fetch next 2 rows only;
+
+-- SUB QUERY
+SELECT * 
+FROM  EMPLOYEES 
+Where Salary=(
+	SELECT MAX(Salary) 
+	FROM EMPLOYEES 
+	WHERE Salary <(
+			SELECT MAX(Salary) 
+			FROM EMPLOYEES
+			));
 
 
+	CREATE table Students(stdId int,name varchar(25),rollNo varchar(10));
+--Clustered Index
+CREATE CLUSTERED INDEX IX_stdId
+ON Students(stdId);
+
+--drop index
+DROP INDEX IXX_stdId ON Students;
+
+--NON CLUSTERED INDEX
+CREATE NONCLUSTERED INDEX IXX_stdId
+ON Students(stdId);
+
+--composite index
+create index IX_name_rollNo
+ON Students(name,rollNo);
+
+--select * from EMPLOYEES
+--where 
+
+--filter index
+create INDEX XI_HIGHSalary
+ON EMPLOYEES(Salary)
+where DeptId=1003 AND Salary>9000;
+--Explain Execution plan
+SET SHOWPLAN_TEXT ON;
+GO
+SELECT * FROM EMPLOYEES
+WHERE City = 'PALNADU';
+GO
+SET SHOWPLAN_TEXT OFF;
+GO
+
+--views 
+CREATE VIEW AcoountDetails AS
+SELECT holderName, phone, bankId
+From Account;
+
+--create table candidates(
+--id int primary key,
+--name varchar(20),
+
+--DROPVINDEX
+DROP INDEX IX_stdD ON students;
+
+--address varchar(25),)
+
+BEGIN TRANSACTION
+UPDATE EMPLOYEES
+SET Salary = Salary+5000
+WHERE EmpId=103;
+COMMIT;
+ROLLBACK;
+
+CREATE TRIGGER trg_SalaryUpdates
+ON emp
+AFTER UPDATE
+AS
+BEGIN
+    SET NOCOUNT ON;
+
+    INSERT INTO SalaryAudit(empid, oldSalary, newSalary)
+    SELECT 
+        I.empid,
+        D.Salary,
+        I.Salary
+    FROM inserted I
+    INNER JOIN deleted D
+        ON I.empid = D.empid
+    WHERE I.Salary <> D.Salary;
+END;
+
+select * from AcoountDetails;
 select * from Banks;
 select * from Branches;
 select * from Account;
