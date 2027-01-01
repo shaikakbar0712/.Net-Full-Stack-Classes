@@ -1,0 +1,15 @@
+<h1 class="text-center fw-bold fst-italic bg-danger-subtle m-5">Form Child</h1>
+<div class="bg-danger-subtle text-center">
+  <form class="m-2 p-5" (ngSubmit)="sendDetails()">
+    <label for="firstName">FirstName: </label>
+    <input id="firstName" type="text" name="firstName" [(ngModel)]="firstName" placeholder="First Name" />
+    <br /><br />
+
+    <label for="email">Email: </label>
+    <input id="email" type="email" name="email" [(ngModel)]="email" placeholder="Email" />
+    <br /><br />
+
+    <button class="bg-success text-white m-5" type="submit">Submit</button>
+    <button class="bg-danger text-white" type="button" (click)="resetForm()">Cancel</button>
+  </form>
+</div>

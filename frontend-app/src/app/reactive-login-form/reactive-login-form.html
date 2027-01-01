@@ -1,0 +1,73 @@
+<h1 class="text-center fw-bold fst-italic">Login Form</h1>
+<div class="container p-5 bg-warning-subtle">
+  <form [formGroup]="loginForm" (ngSubmit)="handleLogin()">
+    <div class="row my-3">
+      <label for="username">UserName: </label>
+      <input id="username" formControlName="username" type="text" placeholder="EnterName">
+      @if(loginForm.controls.username.hasError('email')){
+      <p class="text-danger fw-bold fst-italic fs-6">Invalid UserName..!</p>
+      }
+
+      @if(loginForm.controls.username.hasError('required')&&loginForm.controls.username.touched){
+      <p class="text-danger fw-bold fst-italic">Username is required</p>
+      }
+    </div>
+
+    <div class="row my-3">
+      <label for="password">Password: </label>
+      <input id="password" formControlName="password" type="password" placeholder="EnterPassword">
+
+      @if(loginForm.controls.password.hasError('invalidPassord')){
+      <p class="text-danger fw-bold fst-italic fs-6">Password Contains All CHaracters...!</p>
+      }
+      @if(loginForm.controls.password.hasError('email')){
+      <p class="text-danger fw-bold fst-italic fs-6">Invalid Password..!</p>
+      }
+
+      @if(loginForm.controls.password.hasError('required')&&loginForm.controls.password.touched){
+      <p class="text-danger fw-bold fst-italic">Password is required</p>
+      }
+    </div>
+    <div class="row my-3">
+      <button class="btn btn-success" type="submit">Login</button>
+      <button class=" btn btn-danger" type="reset">Cancel</button>
+    </div>
+  </form>
+</div>
+
+<h1 class="text-center bg-success text-white fw-bold fst-italic">Profile register</h1>
+
+<div class="container">
+  <form [formGroup]="profileForm" (ngSubmit)="handleProfile()" action="">
+
+    <div class="row">
+      <label for="">Name :</label>
+      <input class="form-control" type="text" formControlName="name" placeholder="Enter Name">
+    </div>
+    <div class="row">
+      <label for="">Email :</label>
+      <input class="form-control" type="email" formControlName="email" placeholder="Enter Email">
+    </div>
+    <div class="row">
+      <label for="">Age :</label>
+      <input class="form-control" type="number" formControlName="age" placeholder="18+">
+    </div>
+
+    <div formArrayName="skills" class="row">
+      @for (skill of profileForm.controls.skills.controls; track skill ;let i=$index) {
+      <div class="row">
+        <label for="">Skill {{i+1}}</label>
+        <div class="col">
+          <input class="form-control" type="text" [formControlName]="i" />
+        </div>
+        <div class="col">
+          <button class="btn btn-warning" type="button" (click)="removeSkill(i)">remove</button>
+        </div>
+      </div>
+      }
+    </div>
+
+    <button type="button" class="btn btn-primary" (click)="addSkill()">Add Skill</button>
+
+  </form>
+</div>

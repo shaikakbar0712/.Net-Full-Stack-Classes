@@ -1,0 +1,6 @@
+<h1 class="text-center fw-bold fst-italic bg-danger-subtle">Form Details</h1>
+
+<p>First Name: {{ firstName }}</p>
+<p>Email: {{ email }}</p>
+
+<app-forms-child (forms)="getDetails($event)"></app-forms-child>

@@ -1,0 +1,109 @@
+<h1 class="text-center fw-bold fst-italic">Student Registration</h1>
+<div class="form-container d-flex justify-content-center">
+  <form #studentRegister="ngForm" (ngSubmit)="handleRegister(studentRegister)"
+    class="w-50 p-5 bg-secondary-subtle rounded-5" action="">
+    <div class="row">
+      <div class="col">
+        <label for="" class=" fw-bold fst-italic ">Name :</label>
+        <input name="fullName" ngModel class="form-control" type="text" required placeholder="Enter name"
+          #nameField="ngModel" />
+        @if(nameField.invalid &&nameField.touched){
+        <p class="text-danger fw-bold fst-italic error-msg">Name Is required..!</p>
+        }
+
+      </div>
+      <div class="col">
+        <label for="" class=" fw-bold fst-italic ">Email :</label>
+        <input name="email" email #emailField="ngModel" ngModel class="form-control" type="email" required
+          placeholder="Enter Email">
+        @if(emailField.errors?.['required'] && emailField.touched){
+        <p class="text-danger fw-bold fst-italic error-msg">Email is Required..!</p>
+        }
+        @if(emailField.errors?.['email']){
+        <p class="text-danger fw-bold fst-italic error-msg">Invalid email address!</p>
+        }
+      </div>
+    </div>
+
+
+    <div class="row">
+      <div class="col">
+        <label for="" class=" fw-bold fst-italic ">PhoneNo :</label>
+        <input name="phoneNo" maxlength="10" pattern pattern="[6-9]{1}[0-9]{9}" ngModel #phoneNoField="ngModel"
+          class="form-control" type="tel" required placeholder="+91">
+        @if(phoneNoField.invalid&& phoneNoField.touched){
+        <p class="text-danger fw-bold fst-italic error-msg">PhoneNo is Required..!</p>
+        }
+        @if(phoneNoField.errors?.['pattern']){
+        <p class="text-danger fw-bold fst-italic error-msg">Invalid Phone Number!</p>
+        }
+      </div>
+      <div class="col">
+        <label for="" class=" fw-bold fst-italic ">Course :</label>
+        <input name="course" ngModel class="form-control" type="text" required placeholder="Enter Course Name">
+      </div>
+    </div>
+
+    <div class="row">
+      <div class="col">
+        <label for="" class=" fw-bold fst-italic "> RollNo:</label>
+        <input name="rollNo" ngModel class="form-control" type="text" required placeholder="SRGCE...">
+      </div>
+      <div class="col">
+        <label for="" class=" fw-bold fst-italic ">State :</label>
+        <input name="state" ngModel class="form-control" type="text" required placeholder="Enter State">
+      </div>
+    </div>
+
+    <div class="row">
+      <div class="col">
+        <label for="" class=" fw-bold fst-italic ">Address :</label>
+        <input name="address" ngModel class="form-control" type="text" required placeholder="Enter Full Address">
+      </div>
+    </div>
+    <div class="row">
+      <div class="col">
+        <label for="" class=" fw-bold fst-italic ">Address :</label>
+        <input name="address" ngModel class="form-control" type="text" required placeholder="Enter Full Address">
+      </div>
+    </div>
+
+
+    <div class="row">
+      <div class="col">
+        <label for="" class="fw-bold fst-italic">Gender :</label>
+        <input type="radio" name="gender" ngModel required value="male" #genderField="ngModel">Female
+        <input type="radio" name="gender" ngModel required value="female">Male
+        <input type="radio" name="gender" ngModel required value="others">Others
+        @if(genderField.invalid && genderField.touched){
+        <p class="text-danger fw-bold fst-italic error-msg">Gender is Required!!</p>
+        }
+      </div>
+    </div>
+    <div class="row">
+      <div class="col">
+        <label for="" class="fw-bold fst-italic">Year :</label>
+        <select name="year" ngModel required #yearField="ngModel" class="form-select">
+          <option value="" disabled selected>Select Year</option>
+          <option value="1">1st Year</option>
+          <option value="2">2nd Year</option>
+          <option value="3">3rd Year</option>
+          <option value="4">4th Year</option>
+        </select>
+        @if(yearField.invalid && yearField.touched){
+        <p class="text-danger fw-bold fst-italic error-msg">Year is Required!!</p>
+        }
+      </div>
+    </div>
+
+
+    <div class="row my-3">
+      <div class="col">
+        <button type="submit" [disabled]="studentRegister.invalid" class="btn btn-primary w-100">Register</button>
+      </div>
+      <div class="col">
+        <button type="reset" class="btn btn-warning w-100">Reset</button>
+      </div>
+    </div>
+  </form>
+</div>
